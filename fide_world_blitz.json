@@ -1,0 +1,13 @@
+{
+  "preset_id": "fide_world_blitz",
+  "display_name": "FIDE World Blitz Championship",
+  "compliance_tier": "club_hybrid",
+  "editable": true,
+  "parameters": {
+    "stage_1": { "format": "swiss", "rounds": 13, "color_balance": true },
+    "stage_2": { "format": "single_elimination", "cut_top": 8 },
+    "scoring": { "win": 1.0, "draw": 0.5, "loss": 0.0, "bye": 1.0 },
+    "tiebreakers": ["buchholz_cut_1", "buchholz", "direct_encounter"],
+    "meta": { "time_control": "3+2", "tpn_freeze_after_round": 4 }
+  }
+}
