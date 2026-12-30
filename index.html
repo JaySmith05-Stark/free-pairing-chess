@@ -331,7 +331,14 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
-    label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 4px; }
+    label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
     input, select {
       width: 100%;
       padding: 8px 10px;
@@ -603,45 +610,6 @@
       { rank: 8, name: "Vikram", tpn: 7, rating: 1310, score: 0.5, bh1: 2.5, bh: 3.0, group: "Hostel-D" }
     ];
 
-    function renderPairings() {
-      const tbody = document.getElementById("pairing-rows");
-      tbody.innerHTML = pairings.map((p, i) => `
-        <tr>
-          <td class="center mono" style="font-weight:600; font-size:15px;">${String(p.board).padStart(2, "0")}</td>
-          <td><span class="color-pill white"></span><strong>${p.white}</strong> <span class="mono" style="color:var(--ink-muted); font-size:11px;">${p.wR}</span></td>
-          <td class="center">
-            <div class="result-group">
-              ${["1-0", "½-½", "0-1"].map(r => `<button class="${p.res === r ? "selected" : ""}" onclick="setResult(${i}, '${r}')">${r}</button>`).join("")}
-            </div>
-          </td>
-          <td><span class="color-pill black"></span><strong>${p.black}</strong> <span class="mono" style="color:var(--ink-muted); font-size:11px;">${p.bR}</span></td>
-          <td class="num"><span class="badge ${p.note === "Swapped" ? "badge-warn" : "badge-ok"}">${p.note}</span></td>
-        </tr>
-      `).join("");
-    }
-
-    function setResult(idx, res) {
-      pairings[idx].res = res;
-      document.getElementById("last-saved").textContent = "Last saved: " + new Date().toLocaleTimeString();
-      renderPairings();
-    }
-
-    function renderStandings() {
-      const tbody = document.getElementById("standing-rows");
-      tbody.innerHTML = standings.map(s => `
-        <tr class="${s.rank <= 3 ? "top-" + s.rank : ""}">
-          <td class="center mono" style="font-weight:600;">${s.rank}</td>
-          <td><strong>${s.name}</strong></td>
-          <td class="num mono">${s.tpn}</td>
-          <td class="num mono">${s.rating}</td>
-          <td class="num mono" style="font-weight:600;">${s.score.toFixed(1)}</td>
-          <td class="num mono">${s.bh1.toFixed(1)}</td>
-          <td class="num mono">${s.bh.toFixed(1)}</td>
-          <td style="color:var(--ink-muted); font-size:12px;">${s.group}</td>
-        </tr>
-      `).join("");
-    }
-
     const FORMAT_FAMILY = {
       swiss: "individual",
       swiss_wl: "individual",
@@ -706,6 +674,45 @@
         safeguards: "Custom format"
       }
     };
+
+    function renderPairings() {
+      const tbody = document.getElementById("pairing-rows");
+      tbody.innerHTML = pairings.map((p, i) => `
+        <tr>
+          <td class="center mono" style="font-weight:600; font-size:15px;">${String(p.board).padStart(2, "0")}</td>
+          <td><span class="color-pill white"></span><strong>${p.white}</strong> <span class="mono" style="color:var(--ink-muted); font-size:11px;">${p.wR}</span></td>
+          <td class="center">
+            <div class="result-group">
+              ${["1-0", "½-½", "0-1"].map(r => `<button class="${p.res === r ? "selected" : ""}" onclick="setResult(${i}, '${r}')">${r}</button>`).join("")}
+            </div>
+          </td>
+          <td><span class="color-pill black"></span><strong>${p.black}</strong> <span class="mono" style="color:var(--ink-muted); font-size:11px;">${p.bR}</span></td>
+          <td class="num"><span class="badge ${p.note === "Swapped" ? "badge-warn" : "badge-ok"}">${p.note}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function setResult(idx, res) {
+      pairings[idx].res = res;
+      document.getElementById("last-saved").textContent = "Last saved: " + new Date().toLocaleTimeString();
+      renderPairings();
+    }
+
+    function renderStandings() {
+      const tbody = document.getElementById("standing-rows");
+      tbody.innerHTML = standings.map(s => `
+        <tr class="${s.rank <= 3 ? "top-" + s.rank : ""}">
+          <td class="center mono" style="font-weight:600;">${s.rank}</td>
+          <td><strong>${s.name}</strong></td>
+          <td class="num mono">${s.tpn}</td>
+          <td class="num mono">${s.rating}</td>
+          <td class="num mono" style="font-weight:600;">${s.score.toFixed(1)}</td>
+          <td class="num mono">${s.bh1.toFixed(1)}</td>
+          <td class="num mono">${s.bh.toFixed(1)}</td>
+          <td style="color:var(--ink-muted); font-size:12px;">${s.group}</td>
+        </tr>
+      `).join("");
+    }
 
     const presetEl = document.getElementById("preset-select");
     const formatEl = document.getElementById("format-select");
