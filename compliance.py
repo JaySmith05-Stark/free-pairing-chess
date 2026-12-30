@@ -106,6 +106,7 @@ def audit_color_balance(players: list[Participant]) -> dict[str, Any]:
         "violations": violations,
     }
 
+
 FORMAT_FAMILY = {
     "swiss": "individual",
     "swiss_wl": "individual",
