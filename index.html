@@ -319,131 +319,62 @@
     .view.active { display: block; }
 
     /* Form styling for New Tournament */
-    .doc-section {
-      border: 1px solid var(--border);
-      background: var(--paper-elevated);
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-    .doc-section h2 { font-size: 16px; margin-bottom: 12px; }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 4px; }
-    input, select {
-      width: 100%;
-      padding: 8px 10px;
-      font-family: inherit;
-      font-size: 13px;
-      border: 1px solid var(--border-strong);
-      background: var(--paper);
-      color: var(--ink);
-    }
-    .preset-desc {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-left: 2px solid var(--ochre);
-      background: var(--ochre-soft);
-      font-size: 12px;
-    }
-
-    @media (max-width: 900px) {
-      aside { position: static; width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
-      body { flex-direction: column; }
-      main { margin-left: 0; padding: 20px; }
-      .grid-split, .meta-strip, .form-grid { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <aside>
-    <div class="brand">
-      <div class="brand-kicker mono">Tournament Bureau · v0.1</div>
-      <div class="brand-title serif">Free Pairing Chess</div>
-    </div>
-
-    <div class="record-meta">
-      <div class="name">Campus Winter Blitz</div>
-      <div class="sub mono">RECORD 001 · FIDE WORLD BLITZ</div>
-    </div>
-
-    <nav>
-      <button class="active" data-view="pairings">Pairing Register <span class="mono">R03</span></button>
-      <button data-view="standings">Standings</button>
-      <button data-view="create">New Tournament</button>
-      <button data-view="lab">Pairing Laboratory</button>
-    </nav>
-
-    <div class="offline-status">
-      <div><span class="status-dot"></span>Saved on this device</div>
-      <div style="margin-top:3px;">Internet connection not required.</div>
-      <div class="mono" style="margin-top:4px; font-size:10px;" id="last-saved">Last saved: just now</div>
-      <button class="theme-toggle" id="theme-btn">Switch to Dark Theme</button>
-    </div>
-  </aside>
-
-  <main>
-    <!-- PAIRING REGISTER -->
-    <section id="view-pairings" class="view active">
-      <div class="page-header">
-        <div>
-          <div class="kicker mono">Round 03 — Pairing Register</div>
-          <h1 class="serif">Campus Winter Blitz</h1>
-          <div class="subtitle">FIDE World Blitz Preset (Modified: 5 rounds · 3+2)</div>
+    <div class="doc-section">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 class="serif" style="margin-bottom:0;">2. Format &amp; Preset Configuration</h2>
+          <span class="badge badge-ok mono" id="rs-compliance-badge">Strict FIDE</span>
         </div>
-        <div class="actions">
-          <button class="btn" onclick="alert('Round locked and saved locally.')">Save tournament record</button>
-          <button class="btn btn-primary" onclick="alert('Round 4 pairings prepared.')">Generate Round 04</button>
-        </div>
-      </div>
 
-      <div class="meta-strip">
-        <div class="meta-cell">
-          <div class="meta-label">Competitors</div>
-          <div class="meta-value mono">08</div>
+        <div class="form-grid">
+          <div>
+            <label>Preset Ruleset (Primary)</label>
+            <select id="preset-select">
+              <option value="fide_world_blitz">FIDE World Blitz Championship (3+2)</option>
+              <option value="fide_world_rapid">FIDE World Rapid Championship (15+10)</option>
+              <option value="fide_chess_olympiad">FIDE Chess Olympiad (Team Swiss)</option>
+              <option value="fide_grand_swiss">FIDE Grand Swiss (Classical)</option>
+              <option value="uefa_champions_league">UEFA Champions League (League Phase)</option>
+              <option value="esports_major_swiss">Valorant / CS Major (W–L Swiss)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:flex; justify-content:space-between; align-items:center;">
+              <span>Engine Format</span>
+              <span style="font-size:10px; text-transform:none; letter-spacing:0;">
+                <input type="checkbox" id="unlock-format" style="width:auto; vertical-align:middle; margin-right:3px;" />
+                Unlock override
+              </span>
+            </label>
+            <select id="format-select" disabled>
+              <option value="swiss">Individual Swiss (swiss)</option>
+              <option value="team_swiss">Team Swiss (FIDE C.04.6)</option>
+              <option value="swiss_wl">W–L Swiss (Esports)</option>
+              <option value="group_round_robin">Group Round-Robin</option>
+            </select>
+          </div>
         </div>
-        <div class="meta-cell">
-          <div class="meta-label">Round Progress</div>
-          <div class="meta-value mono">03 / 05</div>
-        </div>
-        <div class="meta-cell">
-          <div class="meta-label">Status</div>
-          <div class="meta-value" style="font-size:13px; color:var(--forest);">Results partially entered</div>
-        </div>
-        <div class="meta-cell">
-          <div class="meta-label">Next Action</div>
-          <div class="meta-value" style="font-size:13px;">Enter Board 3–4 results</div>
-        </div>
-      </div>
 
-      <div class="grid-split">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:60px;" class="center">Board</th>
-              <th>White</th>
-              <th class="center">Result</th>
-              <th>Black</th>
-              <th class="num" style="width:90px;">Status</th>
-            </tr>
-          </thead>
-          <tbody id="pairing-rows"></tbody>
-        </table>
+        <!-- Live Rule Sheet -->
+        <div class="panel" style="margin-top:16px; background:var(--paper);">
+          <div class="panel-title mono" style="display:flex; justify-content:space-between;">
+            <span>Live Rule Sheet — What You Are Getting Into</span>
+            <span id="rs-modified-tag" style="color:var(--ink-muted); font-weight:400;">Unmodified preset</span>
+          </div>
+          <div class="audit-item"><span>Stage 1</span><span class="mono" id="rs-stage1">—</span></div>
+          <div class="audit-item"><span>Stage 2</span><span class="mono" id="rs-stage2">—</span></div>
+          <div class="audit-item"><span>Scoring</span><span class="mono" id="rs-scoring">—</span></div>
+          <div class="audit-item"><span>Tie-break order</span><span class="mono" id="rs-tiebreaks" style="text-align:right; max-width:65%;">—</span></div>
+          <div class="audit-item"><span>Safeguards</span><span class="mono" id="rs-safeguards">—</span></div>
+        </div>
 
-        <div class="panel">
-          <div class="panel-title mono">Pairing Audit Panel</div>
-          <div class="audit-item"><span>Previous opponents</span><span class="badge badge-ok">0 Found</span></div>
-          <div class="audit-item"><span>Colour balance</span><span class="badge badge-ok">Within ±1</span></div>
-          <div class="audit-item"><span>Missing ratings</span><span class="badge badge-ok">None</span></div>
-          <div class="audit-item"><span>Bye allocation</span><span class="mono">None (Even)</span></div>
-          <div class="audit-item"><span>Same-group avoid</span><span class="mono">Active R1–R2</span></div>
-          <div class="audit-item"><span>Preset ruleset</span><span class="mono">C.04.1 / C.04.2</span></div>
-          <div class="audit-item"><span>Rule conflicts</span><span class="badge badge-warn">1 Manual Note</span></div>
-          <p style="font-size:11px; color:var(--ink-muted); margin-top:12px;">
-            Boards 1 &amp; 2 swapped colours automatically to maintain alternating White/Black sequences.
-          </p>
+        <!-- Conflict & Warning Gate -->
+        <div id="rs-errors" style="display:none; margin-top:12px; padding:10px 12px; border-left:3px solid var(--danger); background:var(--danger-soft); font-size:12px; color:var(--danger);"></div>
+        <div id="rs-warnings" style="display:none; margin-top:12px; padding:10px 12px; border-left:3px solid var(--ochre); background:var(--ochre-soft); font-size:12px;">
+          <div id="rs-warning-text"></div>
+          <label style="margin-top:8px; text-transform:none; letter-spacing:0; color:var(--ink); display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="ack-warnings" style="width:auto;" />
+            Acknowledge warning and record in tournament audit log
+          </label>
         </div>
       </div>
     </section>
@@ -457,6 +388,7 @@
           <div class="subtitle">Sorted by Score → Buchholz Cut-1 → Buchholz → TPN</div>
         </div>
         <div class="actions">
+          <button class="btn btn-primary" id="create-btn" onclick="alert('Tournament record created locally.')">Create tournament record</button>
           <button class="btn" onclick="alert('Exported standings CSV.')">Export CSV</button>
         </div>
       </div>
@@ -635,10 +567,6 @@
         btn.classList.add("active");
         document.getElementById("view-" + btn.dataset.view).classList.add("active");
       });
-    });
-
-    document.getElementById("preset-select").addEventListener("change", e => {
-      document.getElementById("preset-desc").textContent = presetDescriptions[e.target.value];
     });
 
     document.getElementById("theme-btn").addEventListener("click", e => {
