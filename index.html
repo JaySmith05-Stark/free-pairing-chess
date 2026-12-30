@@ -192,7 +192,7 @@
     }
     .btn-primary:hover { background: var(--forest-hover); }
 
-    /* Summary Strip (no oversized cards) */
+    /* Summary Strip */
     .meta-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -319,7 +319,182 @@
     .view.active { display: block; }
 
     /* Form styling for New Tournament */
-    <div class="doc-section">
+    .doc-section {
+      border: 1px solid var(--border);
+      background: var(--paper-elevated);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .doc-section h2 { font-size: 16px; margin-bottom: 12px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    @media (max-width: 900px) {
+      aside { position: static; width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      body { flex-direction: column; }
+      main { margin-left: 0; padding: 20px; }
+      .grid-split, .meta-strip, .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <div class="brand-kicker mono">Tournament Bureau · v0.1</div>
+      <div class="brand-title serif">Free Pairing Chess</div>
+    </div>
+
+    <div class="record-meta">
+      <div class="name">Campus Winter Blitz</div>
+      <div class="sub mono">RECORD 001 · FIDE WORLD BLITZ</div>
+    </div>
+
+    <nav>
+      <button class="active" data-view="pairings">Pairing Register <span class="mono">R03</span></button>
+      <button data-view="standings">Standings</button>
+      <button data-view="create">New Tournament</button>
+      <button data-view="lab">Pairing Laboratory</button>
+    </nav>
+
+    <div class="offline-status">
+      <div><span class="status-dot"></span>Saved on this device</div>
+      <div style="margin-top:3px;">Internet connection not required.</div>
+      <div class="mono" style="margin-top:4px; font-size:10px;" id="last-saved">Last saved: just now</div>
+      <button class="theme-toggle" id="theme-btn">Switch to Dark Theme</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- PAIRING REGISTER -->
+    <section id="view-pairings" class="view active">
+      <div class="page-header">
+        <div>
+          <div class="kicker mono">Round 03 — Pairing Register</div>
+          <h1 class="serif">Campus Winter Blitz</h1>
+          <div class="subtitle">FIDE World Blitz Preset (Modified: 5 rounds · 3+2)</div>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="alert('Round locked and saved locally.')">Save tournament record</button>
+          <button class="btn btn-primary" onclick="alert('Round 4 pairings prepared.')">Generate Round 04</button>
+        </div>
+      </div>
+
+      <div class="meta-strip">
+        <div class="meta-cell">
+          <div class="meta-label">Competitors</div>
+          <div class="meta-value mono">08</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">Round Progress</div>
+          <div class="meta-value mono">03 / 05</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">Status</div>
+          <div class="meta-value" style="font-size:13px; color:var(--forest);">Results partially entered</div>
+        </div>
+        <div class="meta-cell">
+          <div class="meta-label">Next Action</div>
+          <div class="meta-value" style="font-size:13px;">Enter Board 3–4 results</div>
+        </div>
+      </div>
+
+      <div class="grid-split">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:60px;" class="center">Board</th>
+              <th>White</th>
+              <th class="center">Result</th>
+              <th>Black</th>
+              <th class="num" style="width:90px;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="pairing-rows"></tbody>
+        </table>
+
+        <div class="panel">
+          <div class="panel-title mono">Pairing Audit Panel</div>
+          <div class="audit-item"><span>Previous opponents</span><span class="badge badge-ok">0 Found</span></div>
+          <div class="audit-item"><span>Colour balance</span><span class="badge badge-ok">Within ±1</span></div>
+          <div class="audit-item"><span>Missing ratings</span><span class="badge badge-ok">None</span></div>
+          <div class="audit-item"><span>Bye allocation</span><span class="mono">None (Even)</span></div>
+          <div class="audit-item"><span>Same-group avoid</span><span class="mono">Active R1–R2</span></div>
+          <div class="audit-item"><span>Preset ruleset</span><span class="mono">C.04.1 / C.04.2</span></div>
+          <div class="audit-item"><span>Rule conflicts</span><span class="badge badge-warn">1 Manual Note</span></div>
+          <p style="font-size:11px; color:var(--ink-muted); margin-top:12px;">
+            Boards 1 &amp; 2 swapped colours automatically to maintain alternating White/Black sequences.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STANDINGS -->
+    <section id="view-standings" class="view">
+      <div class="page-header">
+        <div>
+          <div class="kicker mono">Final Standings · After Round 03</div>
+          <h1 class="serif">Leaderboard &amp; Tie-Breaks</h1>
+          <div class="subtitle">Sorted by Score → Buchholz Cut-1 → Buchholz → TPN</div>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="alert('Exported standings CSV.')">Export CSV</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:52px;" class="center">Rank</th>
+            <th>Player Name</th>
+            <th class="num">TPN</th>
+            <th class="num">Rating</th>
+            <th class="num">Score</th>
+            <th class="num">BH-Cut1</th>
+            <th class="num">BH</th>
+            <th>Group</th>
+          </tr>
+        </thead>
+        <tbody id="standing-rows"></tbody>
+      </table>
+    </section>
+
+    <!-- NEW TOURNAMENT -->
+    <section id="view-create" class="view">
+      <div class="page-header">
+        <div>
+          <div class="kicker mono">Tournament Record / 002</div>
+          <h1 class="serif">New Tournament Registration</h1>
+          <div class="subtitle">Configure rules using a real-world preset or build a custom format.</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="create-btn" onclick="alert('Tournament record created locally.')">Create tournament record</button>
+        </div>
+      </div>
+
+      <div class="doc-section">
+        <h2 class="serif">1. Tournament Identity</h2>
+        <div class="form-grid">
+          <div><label>Tournament Name</label><input type="text" placeholder="e.g. UEM Spring Open 2027" /></div>
+          <div><label>Organizer</label><input type="text" placeholder="e.g. UEM Jaipur Chess Club" /></div>
+          <div><label>Venue</label><input type="text" placeholder="e.g. Main Auditorium" /></div>
+          <div><label>Rounds</label><input type="number" value="13" min="1" max="15" class="mono" /></div>
+        </div>
+      </div>
+
+      <div class="doc-section">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h2 class="serif" style="margin-bottom:0;">2. Format &amp; Preset Configuration</h2>
           <span class="badge badge-ok mono" id="rs-compliance-badge">Strict FIDE</span>
@@ -379,90 +554,6 @@
       </div>
     </section>
 
-    <!-- STANDINGS -->
-    <section id="view-standings" class="view">
-      <div class="page-header">
-        <div>
-          <div class="kicker mono">Final Standings · After Round 03</div>
-          <h1 class="serif">Leaderboard &amp; Tie-Breaks</h1>
-          <div class="subtitle">Sorted by Score → Buchholz Cut-1 → Buchholz → TPN</div>
-        </div>
-        <div class="actions">
-          <button class="btn btn-primary" id="create-btn" onclick="alert('Tournament record created locally.')">Create tournament record</button>
-          <button class="btn" onclick="alert('Exported standings CSV.')">Export CSV</button>
-        </div>
-      </div>
-
-      <table>
-        <thead>
-          <tr>
-            <th style="width:52px;" class="center">Rank</th>
-            <th>Player Name</th>
-            <th class="num">TPN</th>
-            <th class="num">Rating</th>
-            <th class="num">Score</th>
-            <th class="num">BH-Cut1</th>
-            <th class="num">BH</th>
-            <th>Group</th>
-          </tr>
-        </thead>
-        <tbody id="standing-rows"></tbody>
-      </table>
-    </section>
-
-    <!-- NEW TOURNAMENT -->
-    <section id="view-create" class="view">
-      <div class="page-header">
-        <div>
-          <div class="kicker mono">Tournament Record / 002</div>
-          <h1 class="serif">New Tournament Registration</h1>
-          <div class="subtitle">Configure rules using a real-world preset or build a custom format.</div>
-        </div>
-        <div class="actions">
-          <button class="btn btn-primary" onclick="alert('Tournament record created locally.')">Create tournament record</button>
-        </div>
-      </div>
-
-      <div class="doc-section">
-        <h2 class="serif">1. Tournament Identity</h2>
-        <div class="form-grid">
-          <div><label>Tournament Name</label><input type="text" placeholder="e.g. UEM Spring Open 2027" /></div>
-          <div><label>Organizer</label><input type="text" placeholder="e.g. UEM Jaipur Chess Club" /></div>
-          <div><label>Venue</label><input type="text" placeholder="e.g. Main Auditorium" /></div>
-          <div><label>Rounds</label><input type="number" value="5" min="1" max="15" class="mono" /></div>
-        </div>
-      </div>
-
-      <div class="doc-section">
-        <h2 class="serif">2. Format &amp; Preset Configuration</h2>
-        <div class="form-grid">
-          <div>
-            <label>Competition Format</label>
-            <select>
-              <option>Individual Swiss</option>
-              <option>Team Swiss (FIDE C.04.6)</option>
-              <option>Offline Arena</option>
-              <option>Custom Hybrid</option>
-            </select>
-          </div>
-          <div>
-            <label>Preset Ruleset</label>
-            <select id="preset-select">
-              <option value="blitz">FIDE World Blitz Championship (3+2)</option>
-              <option value="rapid">FIDE World Rapid Championship (15+10)</option>
-              <option value="olympiad">FIDE Chess Olympiad (Team Swiss)</option>
-              <option value="grand">FIDE Grand Swiss (Classical)</option>
-              <option value="ucl">UEFA Champions League (League Phase)</option>
-              <option value="esports">Valorant / CS Major (W–L Swiss)</option>
-            </select>
-          </div>
-        </div>
-        <div class="preset-desc" id="preset-desc">
-          13-round Swiss cutting to Top-8 single elimination. Tie-breaks: Buchholz Cut-1, Buchholz, AROC 1, Direct Encounter. Editable after selection.
-        </div>
-      </div>
-    </section>
-
     <!-- PAIRING LABORATORY -->
     <section id="view-lab" class="view">
       <div class="page-header">
@@ -512,15 +603,6 @@
       { rank: 8, name: "Vikram", tpn: 7, rating: 1310, score: 0.5, bh1: 2.5, bh: 3.0, group: "Hostel-D" }
     ];
 
-    const presetDescriptions = {
-      blitz: "13-round Swiss cutting to Top-8 single elimination. Tie-breaks: Buchholz Cut-1, Buchholz, AROC 1, Direct Encounter. Editable after selection.",
-      rapid: "13-round pure Swiss (15+10). Ties for 1st place trigger a blitz playoff.",
-      olympiad: "11-round Team Swiss with 4 boards per team. Match Points (2/1/0), Olympiad Sonneborn-Berger, and alternating board colours.",
-      grand: "11-round classical Swiss. Strict FIDE Dutch colour balancing; no playoffs.",
-      ucl: "8-round Swiss (3/1/0) with Top-8 advancing directly and #9–#24 entering play-ins.",
-      esports: "5-round W–L Swiss. Advance at 3 wins, eliminated at 3 losses."
-    };
-
     function renderPairings() {
       const tbody = document.getElementById("pairing-rows");
       tbody.innerHTML = pairings.map((p, i) => `
@@ -560,6 +642,166 @@
       `).join("");
     }
 
+    const FORMAT_FAMILY = {
+      swiss: "individual",
+      swiss_wl: "individual",
+      swiss_auto_rounds: "individual",
+      team_swiss: "team",
+      group_round_robin: "group"
+    };
+
+    const PRESET_CATALOG = {
+      fide_world_blitz: {
+        name: "FIDE World Blitz Championship",
+        tier: "strict_fide",
+        stage1: { format: "swiss", rounds: 13 },
+        stage2: "Top-8 Single Elimination",
+        scoring: "Win 1.0 · Draw 0.5 · Loss 0.0 · Bye 1.0",
+        tiebreaks: ["buchholz_cut_1", "buchholz", "aroc_1", "direct_encounter"],
+        safeguards: "TPN freeze R4 · Colour balance active"
+      },
+      fide_world_rapid: {
+        name: "FIDE World Rapid Championship",
+        tier: "strict_fide",
+        stage1: { format: "swiss", rounds: 13 },
+        stage2: "Blitz playoff if tied for 1st",
+        scoring: "Win 1.0 · Draw 0.5 · Loss 0.0 · Bye 1.0",
+        tiebreaks: ["buchholz_cut_1", "buchholz", "aroc_1", "direct_encounter"],
+        safeguards: "TPN freeze R4 · Colour balance active"
+      },
+      fide_chess_olympiad: {
+        name: "FIDE Chess Olympiad (Team Swiss)",
+        tier: "strict_fide",
+        stage1: { format: "team_swiss", rounds: 11 },
+        stage2: "None (Pure Team Swiss)",
+        scoring: "Match Win 2.0 · Draw 1.0 · Loss 0.0 · Bye 2.0",
+        tiebreaks: ["olympiad_sb", "game_points", "direct_encounter", "buchholz_cut_1"],
+        safeguards: "TPN freeze R4 · Alternating board colours"
+      },
+      fide_grand_swiss: {
+        name: "FIDE Grand Swiss",
+        tier: "strict_fide",
+        stage1: { format: "swiss", rounds: 11 },
+        stage2: "None (Pure Swiss)",
+        scoring: "Win 1.0 · Draw 0.5 · Loss 0.0 · Bye 1.0",
+        tiebreaks: ["buchholz_cut_1", "buchholz", "sonneborn_berger", "direct_encounter"],
+        safeguards: "TPN freeze R4 · Strict Dutch colour balance"
+      },
+      uefa_champions_league: {
+        name: "UEFA Champions League (League Phase)",
+        tier: "custom",
+        stage1: { format: "swiss", rounds: 8 },
+        stage2: "Top 8 auto-qualify · #9–24 play-in",
+        scoring: "Win 3.0 · Draw 1.0 · Loss 0.0",
+        tiebreaks: ["score_differential", "total_scored", "away_wins"],
+        safeguards: "Custom format"
+      },
+      esports_major_swiss: {
+        name: "Valorant / CS Major (W–L Swiss)",
+        tier: "custom",
+        stage1: { format: "swiss_wl", rounds: 5 },
+        stage2: "Top-8 Single Elimination (BO3)",
+        scoring: "Win 1.0 · Loss 0.0",
+        tiebreaks: ["buchholz", "initial_seed", "direct_encounter"],
+        safeguards: "Custom format"
+      }
+    };
+
+    const presetEl = document.getElementById("preset-select");
+    const formatEl = document.getElementById("format-select");
+    const unlockEl = document.getElementById("unlock-format");
+    const roundsEl = document.querySelector('#view-create input[type="number"]');
+    const ackEl = document.getElementById("ack-warnings");
+    const createBtn = document.getElementById("create-btn");
+
+    function updateRuleSheet() {
+      const p = PRESET_CATALOG[presetEl.value];
+      if (!unlockEl.checked) {
+        formatEl.value = p.stage1.format;
+      }
+
+      const effectiveFmt = formatEl.value;
+      const chosenRounds = parseInt(roundsEl.value, 10) || p.stage1.rounds;
+      const formatChanged = effectiveFmt !== p.stage1.format;
+      const roundsChanged = chosenRounds !== p.stage1.rounds;
+      const modified = formatChanged || roundsChanged;
+
+      const errors = [];
+      const warnings = [];
+
+      if (FORMAT_FAMILY[effectiveFmt] !== FORMAT_FAMILY[p.stage1.format]) {
+        errors.push(`Format conflict: '${effectiveFmt}' cannot run '${p.name}' (${p.stage1.format}). Uncheck "Unlock override" or pick a matching preset.`);
+      }
+      if (effectiveFmt !== "team_swiss" && p.tiebreaks.some(t => t === "olympiad_sb" || t === "game_points")) {
+        errors.push("Tie-break conflict: Team-only tie-breakers (olympiad_sb / game_points) cannot be used with a non-team format.");
+      }
+      if (roundsChanged) {
+        warnings.push(`Round count overridden from preset default (${p.stage1.rounds} → ${chosenRounds}). Compliance tier downgraded.`);
+      }
+
+      document.getElementById("rs-stage1").textContent = `${effectiveFmt} · ${chosenRounds} rounds`;
+      document.getElementById("rs-stage2").textContent = p.stage2;
+      document.getElementById("rs-scoring").textContent = p.scoring;
+      document.getElementById("rs-tiebreaks").textContent = p.tiebreaks.join(" → ");
+      document.getElementById("rs-safeguards").textContent = p.safeguards;
+      document.getElementById("rs-modified-tag").textContent = modified ? "Modified" : "Unmodified preset";
+
+      const badge = document.getElementById("rs-compliance-badge");
+      if (errors.length > 0) {
+        badge.textContent = "Conflict Detected";
+        badge.className = "badge mono";
+        badge.style.color = "var(--danger)";
+        badge.style.borderColor = "var(--danger)";
+        badge.style.background = "var(--danger-soft)";
+      } else if (modified && p.tier === "strict_fide") {
+        badge.textContent = "Club Hybrid (Modified)";
+        badge.className = "badge badge-warn mono";
+        badge.style = "";
+      } else if (p.tier === "strict_fide") {
+        badge.textContent = "Strict FIDE";
+        badge.className = "badge badge-ok mono";
+        badge.style = "";
+      } else {
+        badge.textContent = modified ? "Custom (Modified)" : "Custom";
+        badge.className = "badge badge-warn mono";
+        badge.style = "";
+      }
+
+      const errBox = document.getElementById("rs-errors");
+      const warnBox = document.getElementById("rs-warnings");
+      if (errors.length > 0) {
+        errBox.style.display = "block";
+        errBox.innerHTML = errors.join("<br>");
+      } else {
+        errBox.style.display = "none";
+      }
+
+      if (warnings.length > 0 && errors.length === 0) {
+        warnBox.style.display = "block";
+        document.getElementById("rs-warning-text").innerHTML = warnings.join("<br>");
+      } else {
+        warnBox.style.display = "none";
+        ackEl.checked = false;
+      }
+
+      createBtn.disabled = errors.length > 0 || (warnings.length > 0 && !ackEl.checked);
+      createBtn.style.opacity = createBtn.disabled ? "0.5" : "1";
+      createBtn.style.cursor = createBtn.disabled ? "not-allowed" : "pointer";
+    }
+
+    presetEl.addEventListener("change", () => {
+      const p = PRESET_CATALOG[presetEl.value];
+      roundsEl.value = p.stage1.rounds;
+      updateRuleSheet();
+    });
+    unlockEl.addEventListener("change", () => {
+      formatEl.disabled = !unlockEl.checked;
+      updateRuleSheet();
+    });
+    formatEl.addEventListener("change", updateRuleSheet);
+    roundsEl.addEventListener("input", updateRuleSheet);
+    ackEl.addEventListener("change", updateRuleSheet);
+
     document.querySelectorAll("nav button").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
@@ -577,6 +819,7 @@
 
     renderPairings();
     renderStandings();
+    updateRuleSheet();
   </script>
 </body>
 </html>
